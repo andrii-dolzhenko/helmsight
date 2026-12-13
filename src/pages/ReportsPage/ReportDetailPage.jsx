@@ -81,7 +81,88 @@ const MAX_OWNER = 100
 const MIN_TEXT_LENGTH = 2
 
 
-function ResponsiveNarrativeTextarea({ registration, contentValue, ...props }) {
+function measureNarrativeHeight(element) {
+  const computed = window.getComputedStyle(element)
+  const clone = element.cloneNode(false)
+
+  clone.removeAttribute('id')
+  clone.removeAttribute('name')
+  clone.removeAttribute('style')
+  clone.setAttribute('aria-hidden', 'true')
+  clone.tabIndex = -1
+
+  const properties = [
+    'font-family',
+    'font-size',
+    'font-weight',
+    'font-style',
+    'font-stretch',
+    'font-variant',
+    'font-feature-settings',
+    'font-variation-settings',
+    'line-height',
+    'letter-spacing',
+    'word-spacing',
+    'white-space',
+    'overflow-wrap',
+    'word-break',
+    'text-indent',
+    'text-transform',
+    'tab-size',
+    'direction',
+    'padding-top',
+    'padding-right',
+    'padding-bottom',
+    'padding-left',
+    'border-top-width',
+    'border-right-width',
+    'border-bottom-width',
+    'border-left-width',
+    'border-top-style',
+    'border-right-style',
+    'border-bottom-style',
+    'border-left-style',
+  ]
+
+  for (const property of properties) {
+    clone.style.setProperty(
+      property,
+      computed.getPropertyValue(property),
+    )
+  }
+
+  Object.assign(clone.style, {
+    position: 'fixed',
+    top: '0',
+    left: '0',
+    visibility: 'hidden',
+    pointerEvents: 'none',
+    width: element.getBoundingClientRect().width + 'px',
+    minWidth: '0',
+    maxWidth: 'none',
+    height: '0px',
+    minHeight: '0px',
+    maxHeight: 'none',
+    boxSizing: 'border-box',
+    overflow: 'hidden',
+    margin: '0',
+  })
+
+  clone.value = element.value
+  document.body.appendChild(clone)
+
+  try {
+    const borders =
+      parseFloat(computed.borderTopWidth) +
+      parseFloat(computed.borderBottomWidth)
+
+    return Math.ceil(clone.scrollHeight + borders)
+  } finally {
+    clone.remove()
+  }
+}
+
+function ResponsiveNarrativeTextarea({ registration, contentValue, synchronized = false, ...props }) {
   const textareaRef = useRef(null)
   const { ref: registerRef, onChange, ...registrationProps } = registration
 
@@ -89,12 +170,36 @@ function ResponsiveNarrativeTextarea({ registration, contentValue, ...props }) {
     if (!element) return
 
     const desktop = window.innerWidth > 1050
+
     element.style.height = ''
+    element.style.minHeight = ''
+
     if (!desktop) return
+
+    if (
+      synchronized &&
+      window.CSS?.supports('grid-template-rows', 'subgrid')
+    ) {
+      if (element.getBoundingClientRect().width === 0) return
+
+      // Match the CSS minimum without reusing the expanded grid height.
+      const minimum =
+        7.25 * parseFloat(
+          window.getComputedStyle(document.documentElement).fontSize,
+        )
+
+      const height = Math.max(
+        minimum,
+        measureNarrativeHeight(element),
+      )
+
+      element.style.minHeight = `${height}px`
+      return
+    }
 
     element.style.height = 'auto'
     element.style.height = `${element.scrollHeight}px`
-  }, [])
+  }, [synchronized])
 
   useEffect(() => {
     syncHeight()
@@ -952,7 +1057,7 @@ export function ReportDetailPage() {
               ['managementAttention', 'Management Attention Required', 'Decisions, escalation, or sponsor attention required.'],
               ['nextWeekFocus', 'Next Week Focus', 'The management priorities for the next reporting period.'],
             ].map(([name, label, hint]) => (
-              <section className={styles.reportSection} key={name}>
+              <section className={`${styles.reportSection}${readOnly ? '' : ` ${styles.editableNarrativeSection}`}`} key={name}>
                 <div className={styles.sectionHeading}><div><span className={styles.eyebrow}>Narrative</span><h3>{label}</h3></div></div>
                 {readOnly ? (
                   <NarrativeList value={activeReport.narrative[name]} />
@@ -963,6 +1068,7 @@ export function ReportDetailPage() {
                       rows="4"
                       aria-invalid={Boolean(errors[name])}
                       contentValue={watched?.[name]}
+                      synchronized
                       registration={register(name, { validate: validateListText })}
                     />
                     <span className={styles.fieldMeta}>{hint} One item per line · max {MAX_NARRATIVE_ITEM} characters per item.</span>

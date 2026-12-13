@@ -798,6 +798,29 @@
   padding: var(--ui-card-padding);
 }
 
+@supports (grid-template-rows: subgrid) {
+  @media screen and (min-width: 761px) {
+    .narrativeGrid > .editableNarrativeSection {
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+      align-content: normal;
+    }
+
+    .editableNarrativeSection > .field {
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      align-content: normal;
+    }
+  }
+
+  @media screen and (min-width: 1051px) {
+    .editableNarrativeSection > .field > textarea {
+      height: auto;
+      align-self: stretch;
+    }
+  }
+}
+
 .fullWidthSection {
   grid-column: 1 / -1;
 }
