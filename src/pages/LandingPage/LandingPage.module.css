@@ -48,7 +48,7 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, #02090d 0%, rgb(2 9 13 / 92%) 21%, rgb(2 9 13 / 43%) 40%, transparent 65%),
+    linear-gradient(90deg, #02090d 0%, rgb(2 9 13 / 96%) 21%, rgb(2 9 13 / 85%) 40%, rgb(2 9 13 / 55%) 52%, transparent 68%),
     linear-gradient(180deg, transparent 82%, rgb(2 9 13 / 28%) 100%);
 }
 
@@ -159,7 +159,7 @@
 }
 
 .description {
-  max-width: 39.5rem;
+  max-width: min(34rem, 38vw);
   margin: clamp(1.45rem, 3.2vh, 2rem) 0 0;
   color: var(--landing-muted);
   font-size: clamp(1.02rem, min(1.34vw, 2.3vh), 1.36rem);
@@ -198,7 +198,7 @@
 .strengths {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: min(44rem, 52vw);
+  width: min(36rem, 40vw);
   margin-top: clamp(2.2rem, 5.7vh, 3.7rem);
 }
 
@@ -247,16 +247,12 @@
   position: absolute;
   z-index: -1;
   inset: -1px -11vw 0;
-  background: rgb(2 9 13 / 71%);
+  background: rgb(2 9 13 / 85%);
 }
 
 /* Keep the three value points inside the darker content area on laptops.
    Wide desktop and stacked tablet/mobile layouts keep their v3 composition. */
 @media (min-width: 1101px) and (max-width: 1700px) {
-  .strengths {
-    width: min(39rem, 48vw);
-  }
-
   .strength {
     gap: 0.6rem;
     padding-inline: 0.85rem;
@@ -417,7 +413,7 @@
 
   .visualLayer::after {
     background:
-      linear-gradient(180deg, rgb(2 9 13 / 6%) 0%, rgb(2 9 13 / 10%) 58%, rgb(2 9 13 / 66%) 80%, #02090d 98%),
+      linear-gradient(180deg, rgb(2 9 13 / 6%) 0%, rgb(2 9 13 / 10%) 42%, rgb(2 9 13 / 45%) 58%, rgb(2 9 13 / 80%) 80%, #02090d 98%),
       linear-gradient(90deg, rgb(2 9 13 / 25%), transparent 68%);
   }
 
@@ -455,7 +451,7 @@
 
   .visualLayer::after {
     background:
-      linear-gradient(180deg, rgb(2 9 13 / 8%) 0%, rgb(2 9 13 / 7%) 48%, rgb(2 9 13 / 60%) 75%, #02090d 98%),
+      linear-gradient(180deg, rgb(2 9 13 / 8%) 0%, rgb(2 9 13 / 7%) 40%, rgb(2 9 13 / 60%) 60%, rgb(2 9 13 / 85%) 78%, #02090d 98%),
       linear-gradient(90deg, rgb(2 9 13 / 18%), transparent 74%);
   }
 
