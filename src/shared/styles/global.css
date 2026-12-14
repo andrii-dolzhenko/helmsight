@@ -22,7 +22,7 @@
   --ui-card-padding: 1.15rem;
   --ui-list-row-padding: 0.9rem 1rem;
 
-  --color-accent: #177a58;
+  --color-accent: #146e50;
   --color-danger: #b8403b;
   --color-brand-wordmark: #0b1f44;
 
@@ -39,11 +39,11 @@
   --color-surface: #fffdf8;
   --color-surface-elevated: #ece8de;
   --color-text: #1e2421;
-  --color-text-muted: #69716d;
+  --color-text-muted: #5f6763;
   --color-border: #dad6cb;
   --color-inverse-surface: #202522;
   --color-inverse-text: #fbf7ee;
-  --color-accent: #177a58;
+  --color-accent: #146e50;
   --color-brand-wordmark: #0b1f44;
   --workspace-pattern-base: #f5f1e8;
   --workspace-pattern-fill: #fffdf8;
