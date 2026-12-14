@@ -235,6 +235,7 @@
   place-items: center;
   border-radius: 999px;
   background: color-mix(in srgb, var(--color-text) 7%, transparent);
+  color: var(--color-text);
   padding: 0.15rem 0.4rem;
   font-size: 0.68rem;
 }
@@ -845,7 +846,7 @@
 .health_attention {
   border-color: color-mix(in srgb, #df7068 58%, var(--color-border));
   background: color-mix(in srgb, #df7068 10%, var(--color-surface));
-  color: color-mix(in srgb, #c84f47 86%, var(--color-text));
+  color: var(--color-danger);
 }
 
 .health_notAssessed,
