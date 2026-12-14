@@ -38,6 +38,7 @@ describe('Stage 28 initial route fallback', () => {
   it('provides an accessible loading announcement', () => {
     render(<RouteLoadingFallback />)
     expect(screen.getByRole('status', { name: 'Loading HelmSight' })).toBeTruthy()
+    expect(screen.getByRole('status', { name: 'Loading HelmSight' }).tagName).toBe('DIV')
     expect(screen.getByText('Loading HelmSight…')).toBeTruthy()
     expect(screen.getByText('Loading HelmSight…').closest('[aria-hidden="true"]')).toBeTruthy()
   })

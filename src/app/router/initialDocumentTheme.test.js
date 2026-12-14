@@ -117,6 +117,7 @@ describe('H1 initial startup shell', () => {
     const status = root.querySelector('.startup-shell')
 
     expect(status.getAttribute('role')).toBe('status')
+    expect(status.tagName).toBe('DIV')
     expect(status.getAttribute('aria-label')).toBe('Loading HelmSight')
     expect(status.querySelector('.startup-brand').textContent).toBe('HelmSight')
     expect(status.querySelector('.startup-wait').textContent).toContain(
